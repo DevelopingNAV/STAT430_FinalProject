@@ -6,7 +6,7 @@ raw = pd.read_csv("data/STAT 430 Project - Sheet1.csv")
 
 time_slots = [str(val).strip() for val in raw.iloc[1, 2:8].values]
 
-print(time_slots)
+# print(time_slots)
 
 ca_needed_raw = raw.iloc[2, 2:8].values
 
@@ -45,31 +45,48 @@ ca_targets = pd.DataFrame({
 
 raw_grid = raw.iloc[4:30, 2:8].copy()
 
-availabilty = np.zeros(raw_grid.shape, dtype=int)
+# availabilty = np.zeros(raw_grid.shape, dtype=int)
 
-preference = np.zeros(raw_grid.shape, dtype=int)
+# preference = np.zeros(raw_grid.shape, dtype=int)
+
+# for i in range(raw_grid.shape[0]):
+#     for j in range(raw_grid.shape[1]):
+#         cell_value = str(raw_grid.iloc[i, j]).strip()
+#         if pd.notna(cell_value):
+#             if cell_value in ['•', '\u2022']:
+#                 availabilty[i, j] = 1
+#                 preference[i, j] = 0.0
+#             elif cell_value.isdigit():
+#                 availabilty[i, j] = 1
+#                 preference[i, j] = float(cell_value)
+
+
+data = pd.DataFrame(np.zeros(raw_grid.shape, dtype=object), index=range(1, len(raw_grid) + 1), columns=time_slots)
+
+data[:] = [[(0, 0.0) for k in range(raw_grid.shape[1])] for k in range(raw_grid.shape[0])]
+
+# Tuple : (Avaliability, Preference)
 
 for i in range(raw_grid.shape[0]):
     for j in range(raw_grid.shape[1]):
         cell_value = str(raw_grid.iloc[i, j]).strip()
-        if pd.notna(cell_value):
-            if cell_value in ['•', '\u2022']:
-                availabilty[i, j] = 1
-                preference[i, j] = 0.0
-            elif cell_value.isdigit():
-                availabilty[i, j] = 1
-                preference[i, j] = float(cell_value)
-
-availability_df = pd.DataFrame(availabilty, index=student_ids, columns=time_slots)
-
-preference_df = pd.DataFrame(preference, index=student_ids, columns=time_slots)
-
-print(availability_df)
-
-print(preference_df)
+        if cell_value in ['•', '\u2022']:
+            data.iloc[i, j] = (1, 0.0)
+        elif cell_value.isdigit():
+            data.iloc[i, j] = (1, float(cell_value))
 
 
-        
+data.insert(0, "Student ID", student_ids)
+data['isReturning'] = data["Student ID"].str[8] == 'R'
+
+# preference_df = pd.DataFrame(preference, index=student_ids, columns=time_slots)
+
+
+# print(availability_df)
+
+# print(preference_df)
+
+print(data)
 
 #print(raw_grid)
 
