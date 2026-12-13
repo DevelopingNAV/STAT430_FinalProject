@@ -1,5 +1,6 @@
 import pandas as pd
 import re
+import numpy as np
 
 raw = pd.read_csv("data/STAT 430 Project - Sheet1.csv")
 
@@ -35,3 +36,12 @@ ca_targets = pd.DataFrame({
 }).set_index('Student')
 
 print(ca_targets)
+
+raw_grid = raw.iloc[4:30, 2:8].copy()
+
+availabilty = np.zeros(raw_grid.shape, dtype=int)
+
+preference = np.zeros(raw_grid.shape, dtype=int)
+
+print(raw_grid)
+
