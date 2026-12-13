@@ -1,5 +1,5 @@
 import pulp
-from load_data import availability_df, preference_df
+from load_data import data
 
 # print(availability_df)
-print(preference_df)
+print(data)
