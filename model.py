@@ -83,6 +83,8 @@ for c in C:
 
         model += x[c][j] <= y[c]
 
+# -------------------------------------------------------
+
 # Objective Function
 
 model += M * pulp.lpSum(y[c] for c in C) - pulp.lpSum(P[c,j] * x[c][j] for c in C for j in J)
@@ -106,6 +108,6 @@ styled_schedule = schedule.style.map(
 
 # Use to download a colored schedule
 
-styled_schedule.to_html("Schedule.html")
+# styled_schedule.to_html("Schedule.html")
 
 print(schedule)
