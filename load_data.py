@@ -22,7 +22,7 @@ for val in ca_needed_raw:
 
 #print(min_ca)
 #print(max_ca)
-##print(ca_needed_raw)
+#print(ca_needed_raw)
 
 slot_requirements = pd.DataFrame({
     'Time_Slot': time_slots,
@@ -41,25 +41,7 @@ ca_targets = pd.DataFrame({
     'Target_Slots': target_assigned
 }).set_index('Student')
 
-#print(ca_targets)
-
 raw_grid = raw.iloc[4:30, 2:8].copy()
-
-# availabilty = np.zeros(raw_grid.shape, dtype=int)
-
-# preference = np.zeros(raw_grid.shape, dtype=int)
-
-# for i in range(raw_grid.shape[0]):
-#     for j in range(raw_grid.shape[1]):
-#         cell_value = str(raw_grid.iloc[i, j]).strip()
-#         if pd.notna(cell_value):
-#             if cell_value in ['•', '\u2022']:
-#                 availabilty[i, j] = 1
-#                 preference[i, j] = 0.0
-#             elif cell_value.isdigit():
-#                 availabilty[i, j] = 1
-#                 preference[i, j] = float(cell_value)
-
 
 data = pd.DataFrame(np.zeros(raw_grid.shape, dtype=object), index=range(1, len(raw_grid) + 1), columns=time_slots)
 
@@ -79,16 +61,10 @@ for i in range(raw_grid.shape[0]):
 data.insert(0, "Student ID", student_ids)
 data['isReturning'] = data["Student ID"].str[8] == 'R'
 
-# preference_df = pd.DataFrame(preference, index=student_ids, columns=time_slots)
+# Returning CA: Max 4, Min 3; New CA Max 3, Min 2
 
-
-# print(availability_df)
-
-# print(preference_df)
-
-print(data)
-
-#print(raw_grid)
+data['maxLabs'] = data['isReturning'].astype(int) + 3
+data['minLabs'] = -(~data['isReturning']).astype(int) + 3
 
 
 
