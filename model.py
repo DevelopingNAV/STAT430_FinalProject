@@ -27,9 +27,10 @@ weight = {1: 3, 2: 2, 3: 1}
 
 P = {(c, j): weight.get(data.loc[c, j][1], 0) for c in C for j in J}
 
-# Student placeholder (Max per Laura's email)
+# Student enrollment 
 
-E = {j: 198 for j in J}
+enrollment = [202, 202, 197, 277, 303, 305]
+E = {j: enrollment[i] for i, j in enumerate(J)}
 
 # Number of TAs, placeholder of 2 per lab
 
