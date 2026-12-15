@@ -22,7 +22,10 @@ A = {(c, j): data.loc[c, j][0] for c in C for j in J}
 
 # Preference
 
-P = {(c, j): data.loc[c, j][1] for c in C for j in J}
+# Added weights to preferences, so that that priority 1 has highest weight, then 2, then 3, instead of the other way around.
+weight = {1: 3, 2: 2, 3: 1}
+
+P = {(c, j): weight.get(data.loc[c, j][1], 0) for c in C for j in J}
 
 # Student placeholder (Max per Laura's email)
 
