@@ -66,5 +66,13 @@ data['isReturning'] = data["Student ID"].str[8] == 'R'
 data['maxLabs'] = data['isReturning'].astype(int) + 3
 data['minLabs'] = -(~data['isReturning']).astype(int) + 3
 
+willing_list = willing_list = [
+    1, 1, 1, 1, 0, 1, 0, 1, 1, 1,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 1, 0
+]
+
+data['willing3'] = willing_list
 
 
+print(data)

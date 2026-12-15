@@ -10,7 +10,7 @@ C = data.index.tolist()
 # Lab Sections, remember to adjust the negative index if you add/remove columns
 # Add columns -> lower index ; Remove column -> increase index
 
-J = data.columns[1:-3].tolist()
+J = data.columns[1:-4].tolist()
 
 # Returning, R(c) = 0/1
 
@@ -31,6 +31,10 @@ E = {j: 198 for j in J}
 # Number of TAs, placeholder of 2 per lab
 
 T = {j: 2 for j in J}
+
+# Willing to work 3 labs in a row or not
+
+W = data['willing3'].to_dict()
 
 # Workload max
 
@@ -83,6 +87,14 @@ for c in C:
 
         model += x[c][j] <= y[c]
 
+for c in C:
+    for i in range(len(J) - 2):
+        # Non-Willing Students Work at Most 2 Labs in a Row
+        model += pulp.lpSum(x[c][j] for j in J[i:i + 3]) <= 2 + W[c]
+    for i in range(len(J) - 3):
+        # Willing Student who mention working 3 labs in a row
+        model += pulp.lpSum(x[c][j] for j in J[i:i + 4]) <= 3
+
 # -------------------------------------------------------
 
 # Objective Function
@@ -108,6 +120,6 @@ styled_schedule = schedule.style.map(
 
 # Use to download a colored schedule
 
-# styled_schedule.to_html("Schedule.html")
+styled_schedule.to_html("Schedule.html")
 
 print(schedule)
